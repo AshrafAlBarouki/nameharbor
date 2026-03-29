@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  --font-app-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-app-mono: "SFMono-Regular", "Cascadia Code", "Consolas", monospace;
+  --background: #f7f4ee;
+  --background-strong: #fcfaf6;
+  --background-deep: #f1ede5;
+  --surface: rgba(252, 250, 246, 0.86);
+  --surface-strong: rgba(252, 250, 246, 0.97);
+  --surface-muted: #fcfaf6;
+  --foreground: #18222d;
+  --foreground-soft: #5c6975;
+  --foreground-muted: #7a8792;
+  --primary: #18222d;
+  --accent: #3e6b6f;
+  --accent-soft: #d7e6e4;
+  --highlight: #b89c6a;
+  --border: #d9d4ca;
+  --shadow-soft: 0 12px 28px rgba(24, 34, 45, 0.045);
+  --shadow-card: 0 18px 42px rgba(24, 34, 45, 0.055);
+  --radius-panel: 1.8rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-app-sans);
+  --font-mono: var(--font-app-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(62, 107, 111, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(184, 156, 106, 0.1), transparent 22%),
+    linear-gradient(180deg, var(--background-strong) 0%, var(--background) 48%, var(--background-deep) 100%);
+  color: var(--foreground);
+  font-family: var(--font-app-sans);
+}
+
+::selection {
+  background: rgba(62, 107, 111, 0.16);
+  color: var(--foreground);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .app-shell {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .app-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(24, 34, 45, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 34, 45, 0.022) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.24), transparent 82%);
+    pointer-events: none;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-spacing {
+    @apply py-18 lg:py-24;
+  }
+
+  .section-divider {
+    border-top: 1px solid rgba(16, 26, 34, 0.08);
+    background: rgba(255, 255, 255, 0.48);
+  }
+
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+  }
+
+  .surface-card-strong {
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .surface-muted {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em];
+    background: rgba(252, 250, 246, 0.88);
+    border: 1px solid rgba(62, 107, 111, 0.16);
+    color: var(--accent);
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60;
+    background: var(--accent);
+    box-shadow: 0 12px 22px rgba(62, 107, 111, 0.16);
+  }
+
+  .button-primary:hover {
+    background: #365f62;
+    transform: translateY(-1px);
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60;
+    background: rgba(252, 250, 246, 0.96);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .button-secondary:hover {
+    border-color: rgba(62, 107, 111, 0.28);
+    background: rgba(252, 250, 246, 1);
+    transform: translateY(-1px);
+  }
+
+  .info-chip {
+    @apply inline-flex items-center rounded-full px-3 py-1.5 text-sm font-medium;
+    background: rgba(252, 250, 246, 0.9);
+    border: 1px solid var(--border);
+    color: var(--foreground-soft);
+  }
+
+  .content-card {
+    @apply rounded-[var(--radius-panel)] p-7 sm:p-8;
+    background: rgba(252, 250, 246, 0.92);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+  }
+
+  .content-card-soft {
+    @apply rounded-[1.65rem] p-6 sm:p-7;
+    background: rgba(252, 250, 246, 0.82);
+    border: 1px solid rgba(16, 26, 34, 0.08);
+    box-shadow: 0 14px 28px rgba(24, 34, 45, 0.04);
+  }
+
+  .supporting-copy {
+    @apply text-sm leading-7 sm:text-base;
+    color: var(--foreground-soft);
+  }
+
+  .field-shell {
+    @apply grid min-w-0 gap-2;
+  }
+
+  .field-label {
+    @apply text-sm font-medium;
+    color: var(--foreground);
+  }
+
+  .field-note {
+    @apply text-xs leading-5;
+    color: var(--foreground-muted);
+  }
+
+  .field-input {
+    @apply w-full min-w-0 max-w-full rounded-[1.05rem] border px-4 py-3 text-sm outline-none transition placeholder:text-stone-400;
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .field-input:focus {
+    border-color: rgba(62, 107, 111, 0.42);
+  }
+
+  .field-input:focus-visible {
+    box-shadow: 0 0 0 4px rgba(215, 230, 228, 0.9);
+  }
+}
